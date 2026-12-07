@@ -599,6 +599,32 @@ And for a read-only token trying to write:
 
 ---
 
+## Local evaluation
+
+Server SDKs can fetch an entire project's evaluation configuration in one request and report aggregated hit counts back to RocketFlag. Both endpoints require a **project API token (`rf_...`)** (interactive `rfu_...` CLI sessions are rejected with `403`).
+
+### `GET /api/v1/snapshot`
+
+Returns a deterministic JSON snapshot of the project's flags, effective cohorts, and audience snapshots, along with a strong SHA-256 `ETag` and `Cache-Control: no-store`. Send `If-None-Match` on subsequent polls to receive `304 Not Modified` when nothing has changed.
+
+- Optional `?env=<name>` projects multi-environment group flags to a single environment (enforcing token environment restrictions). Single-environment projects reject `?env=` with `400`.
+
+### `POST /api/v1/snapshot/hits`
+
+Ingests aggregated hit counts from local-evaluation SDKs into the same BigQuery and Firestore hit batchers used by the Evaluation API:
+
+```json
+{
+  "entries": [
+    { "flagId": "flag_123", "environment": "prod", "hits": 420, "decisionTrue": 105 }
+  ]
+}
+```
+
+- Up to 500 entries per request (`1 <= hits <= 10000000`, `0 <= decisionTrue <= hits`). Unknown or recently deleted flag IDs are skipped gracefully (`{ "accepted": N, "skipped": M }`).
+
+---
+
 ## Rate limits
 
 There are two limits, and a healthy script will not notice either.

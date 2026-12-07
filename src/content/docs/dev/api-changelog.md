@@ -17,6 +17,15 @@ Write your scripts to ignore fields they do not recognise, and they will keep wo
 
 ---
 
+### Unreleased (Local Evaluation)
+
+#### Management API
+
+- **Config snapshot endpoint (`GET /api/v1/snapshot`):** Returns deterministic evaluation snapshots (including effective cohorts and denormalised audience rules) with strong SHA-256 `ETag` and `If-None-Match` (`304 Not Modified`) support. Requires a project API token (`rf_...`; interactive `rfu_...` CLI sessions receive `403`).
+- **Aggregated hit-reporting endpoint (`POST /api/v1/snapshot/hits`):** Ingests batched `{ flagId, environment, hits, decisionTrue }` counts from local-evaluation SDKs into the shared BigQuery and Firestore hit batchers.
+
+---
+
 ### 2.12.0
 
 Released 10 November 2026.

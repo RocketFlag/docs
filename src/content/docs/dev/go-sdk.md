@@ -137,6 +137,25 @@ rf := rocketflag.NewClient(
 )
 ```
 
+### Local Evaluation (Teams+)
+
+For in-memory evaluation with background `ETag` polling and automatic hit reporting, see the [Local Evaluation guide](/guides/local-evaluation/):
+
+```go
+rf := rocketflag.NewClient(
+	rocketflag.WithLocalEval(rocketflag.LocalConfig{
+		Token:       os.Getenv("ROCKETFLAG_TOKEN"),
+		Environment: "prod",
+	}),
+)
+defer rf.Close(context.Background())
+
+if err := rf.WaitReady(ctx); err != nil {
+	log.Fatal(err)
+}
+flag, err := rf.GetFlag(ctx, "your-flag-id", rocketflag.UserContext{"targetingKey": userID, "plan": "pro"})
+```
+
 ### Migrating from v1
 
 v2 introduces three breaking changes:

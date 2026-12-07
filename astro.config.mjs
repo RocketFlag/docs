@@ -77,6 +77,7 @@ export default defineConfig({
 						{ label: 'Environment Management', slug: 'guides/environment-management' },
 						{ label: 'Feature Flags', slug: 'guides/feature-flags' },
 						{ label: 'Audiences', slug: 'guides/audiences' },
+						{ label: 'Local Evaluation', slug: 'guides/local-evaluation' },
 						{ label: 'Group (Multi-Env) Flags', slug: 'guides/group-flags' },
 						{ label: 'Analytics & Stats', slug: 'guides/analytics-and-stats' },
 						{ label: 'Audit Logs', slug: 'guides/audit-logs' },
