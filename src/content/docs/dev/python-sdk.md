@@ -1,11 +1,7 @@
 ---
 title: Python SDK
-description: Using the RocketFlag SDK in your Python applications (beta).
+description: Using the RocketFlag SDK in your Python applications.
 ---
-
-:::caution[Beta]
-The Python SDK is in **beta**. The evaluation API matches the Node and Go SDKs, but APIs, packaging, and docs may still change. Prefer pinning a version in production.
-:::
 
 The RocketFlag Python SDK is a stdlib-only client for evaluating flags from Python 3.9+ applications.
 
@@ -94,6 +90,26 @@ Without a client default or per-call TTL, every call hits the API. Each distinct
 ```python
 rocketflag = create_client(ttl_seconds=300, max_entries=50_000)
 ```
+
+### Local Evaluation (Teams+)
+
+For in-memory evaluation with background `ETag` polling and automatic hit reporting, see the [Local Evaluation guide](/guides/local-evaluation/):
+
+```python
+from rocketflag import LocalConfig, create_client
+
+with create_client(
+    local_eval=LocalConfig(
+        token="rf_...",
+        environment="prod",
+        # report_hits=False,  # aggregated hit reporting is on by default
+    )
+) as rocketflag:
+    rocketflag.wait_ready(timeout=5.0)
+    flag = rocketflag.get_flag("ABC123def456", {"targetingKey": user.id, "plan": "pro"})
+```
+
+For `asyncio` / FastAPI services, use `await rocketflag.get_flag_async(...)`.
 
 ### Error Handling
 

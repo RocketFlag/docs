@@ -115,6 +115,26 @@ const rocketflag = createRocketflagClient(undefined, undefined, {
 });
 ```
 
+### Local Evaluation (Teams+)
+
+For in-memory evaluation with background `ETag` polling and automatic hit reporting, see the [Local Evaluation guide](/guides/local-evaluation/):
+
+```javascript
+const rocketflag = createRocketflagClient("v1", undefined, {
+  localEval: {
+    token: process.env.ROCKETFLAG_TOKEN,
+    environment: "prod",
+    // reportHits: false, // aggregated hit reporting is on by default
+  },
+});
+
+await rocketflag.ready();
+const flag = await rocketflag.getFlag("ABC123def456", { targetingKey: user.id, plan: "pro" });
+
+// On shutdown:
+await rocketflag.close();
+```
+
 ### Error Handling
 
 The SDK can throw three typed errors:

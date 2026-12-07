@@ -224,3 +224,5 @@ type FlagStatus = {
   enabled: boolean;
 };
 ```
+
+> **Note on local evaluation:** Browser applications using `@rocketflag/react-sdk` always evaluate via the unauthenticated public Evaluation API (`GET /v1/flags/{id}`). Never embed `rf_...` project tokens or config snapshots in client-side bundles, as snapshots include private cohort lists and audience rules.
