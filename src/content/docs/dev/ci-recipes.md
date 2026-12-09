@@ -19,8 +19,8 @@ Every step sets `shell: bash`, which GitHub runs with `-eo pipefail`, and starts
 A `PATCH` that changes nothing returns `"changed": false` and writes nothing, so every recipe here is safe to re-run.
 :::
 
-:::tip[Coming soon]
-A composite action, `RocketFlag/flag-action@v1`, will wrap these calls so a step is one `uses:` line with the flag, environment and state as inputs. It is not published yet. Until then, the `curl` versions below are the supported way.
+:::tip[GitHub Action available]
+You can also use the official composite action [`RocketFlag/flag-action@v1`](https://github.com/RocketFlag/flag-action) to wrap these calls in a single `uses:` step with `token`, `flag`, `env`, `enabled`, `percentage`, and `cohorts` inputs, or copy the `curl` recipes below directly.
 :::
 
 ---
