@@ -392,6 +392,52 @@ Or add the server to your Antigravity `mcp_config.json`:
 }
 ```
 
+### Setup in Codex
+
+Register the hosted HTTP MCP server in `~/.codex/config.toml` (or `.codex/config.toml` in your repository):
+
+```toml
+[mcp_servers.rocketflag]
+url = "https://api.rocketflag.app/mcp/v1"
+bearer_token_env_var = "ROCKETFLAG_TOKEN"
+```
+
+Export `ROCKETFLAG_TOKEN=rf_your_token_here` in your shell before starting Codex.
+
+### Setup in VS Code
+
+Add a `rocketflag` server entry to `.vscode/mcp.json` in your workspace:
+
+```json
+{
+  "servers": {
+    "rocketflag": {
+      "type": "http",
+      "url": "https://api.rocketflag.app/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer ${input:rocketflag_token}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "rocketflag_token",
+      "type": "promptString",
+      "description": "RocketFlag project API token (rf_...)",
+      "password": true
+    }
+  ]
+}
+```
+
+### Verify your MCP connection
+
+Once configured, ask your coding assistant:
+
+> "Check which RocketFlag project and environments this token can access."
+
+It should call `whoami` and return your project name, environment mode, and token permission (`read` or `write`).
+
 :::tip[Least-privilege tokens for AI agents]
 Give your local coding agent a token scoped to your `development` or `staging` environment rather than `production`. If a tool call attempts to modify an environment outside the token's scope or write with a `read` token, the hosted MCP server returns an actionable suggestion explaining how to update the token under **Project > Tokens**.
 :::
