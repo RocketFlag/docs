@@ -26,4 +26,9 @@
 - [Organisations & users](https://docs.rocketflag.app/guides/organisations-and-users/)
 - [FAQ](https://docs.rocketflag.app/guides/faq/)
 
+## CLI & MCP quick setup
+- CLI (`@rocketflag/cli`, Node.js >= 22): `npm install -g @rocketflag/cli` (or `npx @rocketflag/cli`), then `rocketflag login` (interactive `rfu_...` session, all plans) and `rocketflag init`.
+- Hosted MCP server (Teams/Enterprise, no local server required): `https://api.rocketflag.app/mcp/v1` (Streamable HTTP, `Authorization: Bearer rf_your_token_here`).
+- MCP tools: `whoami` (read), `list_flags` (read), `get_flag` (read), `create_flag` (write), `update_flag` (write), `toggle_flag` (write).
+
 Product site: https://rocketflag.app · Pricing: https://rocketflag.app/pricing/
