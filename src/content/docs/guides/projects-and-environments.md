@@ -47,7 +47,7 @@ Renaming or deleting an environment label requires confirmation if active enviro
 
 ### Project Visibility
 
-Every project that belongs to an Organisation is visible to **all members of that Organisation**. Owners and Admins can manage all projects and environment labels; Editors can create and manage flags within them; Viewers have read-only access. See [Organisations & Users](/guides/organisations-and-users/#roles--permissions) for full role details.
+Every project that belongs to an Organisation is visible to **all members of that Organisation**. Owners and Admins can manage all projects and environment labels; Editors can create projects and create, manage, and delete flags within them; Contributors can create, edit, and toggle flags without deleting them; Viewers have read-only access. See [Organisations & Users](/guides/organisations-and-users/#roles--permissions) for full role details.
 
 ### Sharing a Project with Specific People
 

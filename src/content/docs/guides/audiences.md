@@ -66,7 +66,7 @@ Values are strings, and you must URL-encode them as you do `cohort`. If a key is
 
 ### Creating an audience
 
-Editors, Admins and Owners can create, edit and delete audiences. Viewers can see the list.
+Contributors, Editors, Admins and Owners can create and edit audiences. Editors, Admins and Owners can delete them. Viewers can see the list.
 
 1. Open a project and select the **Audiences** tab.
 2. Click **New audience** and give it a name.

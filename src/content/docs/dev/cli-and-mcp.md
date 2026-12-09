@@ -57,7 +57,7 @@ The CLI and Management API support two credential types so you can use interacti
 | **How to create** | Run `rocketflag login` (or `rocketflag login --no-browser`) | Create in the console under **Project > Tokens** |
 | **Project scope** | All personal and organisation projects your account can access (selected via `--project`, `ROCKETFLAG_PROJECT`, or `.rocketflag.json`) | Bound to a **single organisation project** |
 | **Environment scope** | All environments on the selected project | All project environments, or restricted to specific environments (for example, `staging` only) |
-| **Permissions** | Follows your role on the project (`write` for owners, collaborators, Editors, and Admins; `read` for Viewers) | Explicit `read` or `write` chosen when creating the token |
+| **Permissions** | Follows your role on the project (`write` for owners, collaborators, Contributors, Editors, and Admins; `read` for Viewers) | Explicit `read` or `write` chosen when creating the token |
 | **Expiry** | **7 days** from sign-in | Configurable: Never, 30 days, 90 days, or up to 365 days |
 | **Audit log attribution** | Your user email and display name | `token:<id>` and the token's name |
 | **Where to manage / revoke** | **My Account > CLI Sessions** in the console, or `rocketflag logout` | **Project > Tokens** in the console |
