@@ -200,11 +200,12 @@ rocketflag init --project Pj2cV8yN4bRk7ZsD1qXm --env staging
 
 ### `rocketflag flags list`
 
-Lists all flags in the target project, or filters to an exact flag name with `--name`.
+Lists all flags in the target project, or filters by exact flag name (`--name`) or creator (`--creator`: `me`, creator display name, or user ID).
 
 ```bash
 rocketflag flags list
 rocketflag flags list --name checkout_v2
+rocketflag flags list --creator me
 rocketflag flags list --project Pj2cV8yN4bRk7ZsD1qXm --json
 ```
 
@@ -389,7 +390,7 @@ The hosted MCP endpoint at `https://api.rocketflag.app/mcp/v1` registers six man
 | Tool | Token permission | Inputs | What it does |
 | :--- | :--- | :--- | :--- |
 | `whoami` | `read` | *(none)* | Returns the token's permission, project ID and name, whether the project is single-environment or multi-environment, configured project environments, allowed token environments, and any stale environment warnings. Agents should call this first. |
-| `list_flags` | `read` | `name?` (`string`) | Lists all flags in the project, or filters by exact flag name. |
+| `list_flags` | `read` | `name?` (`string`), `creator?` (`string`) | Lists all flags in the project, optionally filtered by exact flag name or creator (`me`, display name, or user ID). |
 | `get_flag` | `read` | `id` (`string`), `env?` (`string`) | Fetches a flag by ID, optionally projected to a single environment on multi-environment projects. |
 | `create_flag` | `write` | `name` (`string`), `description?`, `tags?`, `enabled?`, `trafficPercentage?`, `cohorts?`, `audienceId?`, `environments?` | Creates a new flag. Uses top-level state fields on single-environment projects and an `environments` map on multi-environment projects. |
 | `update_flag` | `write` | `id` (`string`), `env?` (`string`), `enabled?` (`boolean`), `trafficPercentage?` (`number`), `cohorts?` (`string[]`), `audienceId?` (`string \| null`) | Updates a flag's state (`enabled`, `trafficPercentage`, `cohorts`, or `audienceId`) and returns `{ changed, flag }`. Omitted fields stay unchanged; `cohorts: []` clears cohorts and `audienceId: null` detaches an audience. |
