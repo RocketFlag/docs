@@ -1,18 +1,18 @@
 ---
 title: Projects & Environments
-description: Organizing your flags into projects and environments.
+description: Organising your flags into projects and environments.
 ---
 
-Projects are the primary way to organize your feature flags in RocketFlag.
+Projects are the primary way to organise your feature flags in RocketFlag.
 
 ### Personal vs Organisation Projects
 
 Every project is owned either by **you** (a personal project) or by an **Organisation** (a shared workspace).
 
-- **Personal projects** need no setup — create one as soon as you sign in. The free tier includes up to **3 personal projects**, making them ideal for trying RocketFlag, side projects, and solo work.
-- **Organisation projects** are owned by an Organisation so your team can collaborate. They unlock team features — inviting members, [project sharing](#sharing-a-project-with-specific-people), [audiences](/guides/audiences/), [API tokens](/api/management/), the stale-flag [Caretaker](/guides/stale-flags/), [analytics](/guides/analytics-and-stats/), and organisation-wide [audit logs](/guides/audit-logs/) — and remove the personal-tier project limit. See [Organisations & Users](/guides/organisations-and-users/).
+- **Personal projects** need no setup: create one as soon as you sign in. The free Solo tier includes up to **3 personal projects**, making them ideal for trying RocketFlag, side projects, and solo work.
+- **Organisation projects** are owned by an Organisation so your team can collaborate. They unlock team features (inviting members, [audiences](/guides/audiences/), [API tokens](/api/management/), [local evaluation](/guides/local-evaluation/), the stale-flag [Caretaker](/guides/stale-flags/), [analytics](/guides/analytics-and-stats/), and organisation-wide [audit logs](/guides/audit-logs/)) and remove the personal-tier project limit. See [Organisations & Users](/guides/organisations-and-users/).
 
-Not sure which to pick? Start with a personal project and [move it into an Organisation](#moving-a-project-into-an-organisation) whenever you're ready — your flag IDs don't change.
+Not sure which to pick? Start with a personal project and [move it into an Organisation](#moving-a-project-into-an-organisation) whenever you're ready: your flag IDs don't change.
 
 ### Creating a Project
 
@@ -24,8 +24,8 @@ When you create a project from your personal dashboard, click **New Personal Pro
 2. Click **New Personal Project** (or **New Project** in an Organisation).
 3. Choose your project type:
    - **Single Environment:** A straightforward container for flags.
-   - **Multi-Environment:** For managing flags across Dev, Staging, and Production.
-4. Enter a **Name** and an initial **Environment** (e.g., "Production" or "Main").
+   - **Multi Environment:** For managing flags across Dev, Staging, and Production.
+4. Enter a **Name** (and, for Single Environment projects, an initial **Environment** such as "Production" or "Main"). For Multi Environment projects, you add environments afterwards via **Environment Labels**.
 5. Click **Create**.
 
 ### Project Types
@@ -51,15 +51,13 @@ Every project that belongs to an Organisation is visible to **all members of tha
 
 ### Sharing a Project with Specific People
 
-Beyond Organisation-wide visibility, you can share an individual project with specific people by email — useful for granting access to a contractor or a teammate outside the project's Organisation.
-
-> **Availability:** Project sharing requires the **Teams** tier or above.
+For personal projects on legacy individual subscriptions, you can share a project with specific people by email (useful for granting access to a collaborator). For Organisation projects, share access by inviting members to the Organisation itself.
 
 1. On the **Projects** page, click the **Share** (people) icon on the project you want to share.
 2. In the **Shared with** box, enter a **comma-separated list of email addresses** (e.g. `alice@example.com,bob@example.com`).
 3. Click **Update**.
 
-Adding an email shares the project with that person; removing an email revokes their access. People you share with will find the project in their **Shared with me** view when they sign in.
+Adding an email shares the project with that person; removing an email revokes their access. People you share with will find the project in their **Projects shared with me** section when they sign in.
 
 ### Moving a Project into an Organisation
 
@@ -69,10 +67,10 @@ If you have a personal project (one that isn't yet part of an Organisation), you
 2. Choose the **destination Organisation**. *(You must be an Owner or Admin of the destination Organisation.)*
 3. Click **Move Project**.
 
-All existing flags and evaluations continue to work without interruption — flag IDs don't change, so your application keeps working through the move.
+All existing flags and evaluations continue to work without interruption: flag IDs don't change, so your application keeps working through the move.
 
 ### Deleting a Project
 
-To delete a project, open the project in the console, navigate to project settings, and choose **Delete Project**.
+To delete a project, find it on the **Projects** page (or in your Organisation's project list), click the **Delete Project** (trash) icon in the Actions column, and confirm. For Organisation projects, deleting a project requires the **Admin** or **Owner** role.
 
 > **Warning:** Deleting a project permanently removes the project and all of its flags. All API tokens scoped to the deleted project are immediately revoked and their denial history is cleared; any scripts or CI workflows still using those tokens receive `401 Unauthorized` (`Token revoked`). Project audit logs are preserved under the parent organisation.

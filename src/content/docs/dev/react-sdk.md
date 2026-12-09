@@ -3,7 +3,7 @@ title: React SDK
 description: Using the RocketFlag SDK in your React applications.
 ---
 
-The RocketFlag React SDK wraps the RocketFlag API in idiomatic React primitives — a provider, a hook, and a declarative component — so you get loading/error state and re-renders on resolution without hand-rolling effects.
+The RocketFlag React SDK wraps the RocketFlag API in idiomatic React primitives (a provider, a hook, and a declarative component) so you get loading/error state and re-renders on resolution without hand-rolling effects.
 
 It is built on browser-native `fetch` with **zero runtime dependencies** (React is a peer dependency).
 
@@ -69,7 +69,7 @@ function SignUpButton() {
 
 > `useFlag` must be called inside a `<RocketFlagProvider>`. Used outside one, it throws `useFlag must be used within a <RocketFlagProvider>`.
 
-Use `refetch` to re-evaluate on demand — for example after a user action that may change targeting:
+Use `refetch` to re-evaluate on demand, for example after a user action that may change targeting:
 
 ```tsx
 const { enabled, refetch } = useFlag("IFldMzqP5jtv9wAL");
@@ -99,12 +99,12 @@ Pass a user context as the second argument. The cache keys on flag ID **and** co
 const { enabled } = useFlag("IFldMzqP5jtv9wAL", { cohort: "beta", env: "staging" });
 ```
 
-- `cohort`: `string | number | boolean` — cohort/variant identifier.
+- `cohort`: `string | number | boolean` (cohort/variant identifier).
 - `env`: `string`, letters, numbers, hyphens, and underscores (e.g. `prod-portals`, `staging_v2`). Required for [Group Flags](/guides/group-flags/).
 - `targetingKey`: a stable user identifier that makes percentage rollouts sticky. See [Attributes and sticky rollouts](#attributes-and-sticky-rollouts).
 - any other key: an [audience](/guides/audiences/) attribute, such as `plan` or `country`.
 
-> **Input validation:** the client validates its arguments and throws synchronously for bad input: `flagId` must be a non-empty string, context values must be `string`/`number`/`boolean`, and `env` must contain only alphanumeric characters, hyphens, or underscores. These surface via the hook's `error` field.
+> **Input validation:** the client validates its arguments and rejects immediately before making a network request for bad input: `flagId` must be a non-empty string, context values must be `string`/`number`/`boolean`, and `env` must contain only alphanumeric characters, hyphens, or underscores. These surface via the hook's `error` field.
 
 #### Attributes and sticky rollouts
 
@@ -145,9 +145,9 @@ const flag = await client.getFlag("IFldMzqP5jtv9wAL");
 
 The underlying client throws the same three error types as the [Node SDK](/dev/node-sdk/):
 
-- `APIError` — the API returned a non-ok response (carries `status` and `statusText`).
-- `InvalidResponseError` — the response wasn't valid JSON or didn't match the expected shape.
-- `NetworkError` — a network failure, such as a dropped connection.
+- `APIError`: the API returned a non-ok response (carries `status` and `statusText`).
+- `InvalidResponseError`: the response wasn't valid JSON or didn't match the expected shape.
+- `NetworkError`: a network failure, such as a dropped connection.
 
 These surface via the `error` field on `useFlag`. You can narrow them:
 
@@ -178,12 +178,12 @@ render(
 
 ### Server-Side Rendering (Next.js, Remix)
 
-Flag fetching runs client-side inside `useEffect`, so **no request is made during SSR** — the server render produces the `loading` state, and the real value resolves after hydration. This keeps the SDK safe to drop into server-rendered apps without leaking requests onto the server.
+Flag fetching runs client-side inside `useEffect`, so **no request is made during SSR**: the server render produces the `loading` state, and the real value resolves after hydration. This keeps the SDK safe to drop into server-rendered apps without leaking requests onto the server.
 
 ### Caching notes & limitations
 
-- Caching is **opt-in** — without `cacheTtlSeconds` (or a per-call `ttlSeconds`), every check hits the API.
-- The cache holds at most 10,000 entries by default and evicts the least recently used entry when full. You can customize this limit using the `cacheMaxEntries` provider prop or the `maxEntries` client cache option.
+- Caching is **opt-in**: without `cacheTtlSeconds` (or a per-call `ttlSeconds`), every check hits the API.
+- The cache holds at most 10,000 entries by default and evicts the least recently used entry when full. You can customise this limit using the `cacheMaxEntries` provider prop or the `maxEntries` client cache option.
 - **No in-flight de-duplication:** two components requesting the same uncached flag in the same tick may each fire a request before the cache populates.
 - The API is one-flag-per-request, so this SDK offers `useFlag(id)` rather than a bulk `useFlags()`.
 

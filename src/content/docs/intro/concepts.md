@@ -10,11 +10,11 @@ Understanding these core concepts will help you get the most out of RocketFlag.
 When you sign in for the first time without any projects or organisations, RocketFlag guides you through setting up an **Organisation** with a **14-day Teams trial** by default (no credit card required). You can also choose to start with a **personal project** (owned by just you). The free tier includes up to **3 personal projects**, which is ideal for side projects or solo work.
 
 An **Organisation** is a shared workspace for working with a team. It's the top-level container for projects and people, and serves as your billing entity.
-- **Roles:** Organisations support a five-tier role hierarchy: **Owner** (workspace & member control, organisation deletion), **Admin** (projects, members, sharing & billing), **Editor** (projects, tokens, and full flag & audience management including deletion), **Contributor** (create, edit, and toggle flags and audiences without deletion), and **Viewer** (read-only). See [Organisations & Users](../../guides/organisations-and-users/#roles--permissions).
-- **Tiers:** Options include Free, Teams, and Enterprise, offering different feature levels and unlimited seat limits on paid plans.
-- **Team features:** Inviting members, project sharing, the stale-flag [Caretaker](../../guides/stale-flags), analytics, organisation-wide audit logs, and enterprise SAML SSO require an Organisation (on the relevant tier).
+- **Roles:** Organisations support a five-tier role hierarchy: **Owner** (workspace & member control, organisation deletion), **Admin** (projects, members, sharing & billing), **Editor** (projects, tokens, and full flag & audience management including deletion), **Contributor** (create, edit, and toggle flags and audiences without deletion), and **Viewer** (read-only). See [Organisations & Users](/guides/organisations-and-users/#roles--permissions).
+- **Tiers:** Personal/solo use is on the free **Solo** tier (up to 3 personal projects). Organisations start on a **14-day Teams trial** and use the **Teams** or **Enterprise** tiers (with unlimited seats on paid plans; Organisations do not have a free tier).
+- **Team features:** Inviting members, the stale-flag [Caretaker](/guides/stale-flags/), analytics, organisation-wide audit logs, and enterprise SAML SSO require an Organisation (on the relevant tier).
 
-A personal project can be [moved into an Organisation](../../guides/projects-and-environments#moving-a-project-into-an-organisation) at any time — your flag IDs stay the same, so nothing breaks in your code.
+A personal project can be [moved into an Organisation](/guides/projects-and-environments/#moving-a-project-into-an-organisation) at any time: your flag IDs stay the same, so nothing breaks in your code.
 
 ### Projects
 
@@ -26,9 +26,9 @@ A **Project** is a logical grouping of related feature flags. A project is eithe
 
 A **Flag** is the core entity of the service. It represents a feature or a conditional path in your application.
 - **Enabled:** A global toggle to turn the feature on or off.
-- **Traffic Percentage:** Control the rollout by enabling the flag for a specific percentage of users (0-100%). Rollouts are sticky: send a stable `targetingKey` and the same user always gets the same answer. See [Sticky rollouts](../../guides/feature-flags/#sticky-rollouts).
+- **Traffic Percentage:** Control the rollout by enabling the flag for a specific percentage of users (0-100%). Rollouts are sticky: send a stable `targetingKey` and the same user always gets the same answer. See [Sticky rollouts](/guides/feature-flags/#sticky-rollouts).
 - **Cohorts (Always on for):** Target specific users or groups by providing a list of identifiers (emails, IDs, etc.). A cohort match is always on.
-- **Audience:** Restrict the flag to requests whose attributes match a reusable [audience](../../guides/audiences/).
+- **Audience:** Restrict the flag to requests whose attributes match a reusable [audience](/guides/audiences/).
 
 ### Group Flags (Multi-Env)
 
@@ -44,7 +44,7 @@ A **Flag** is the core entity of the service. It represents a feature or a condi
 
 ### Audiences
 
-An **Audience** is a named set of rules over attributes such as `plan` or `region`, defined once per project and picked on any flag or environment. Rules are OR'd, the conditions inside a rule are AND'd, and matching is exact. Your application sends attributes as flat query parameters alongside `targetingKey`. See [Audiences](../../guides/audiences/).
+An **Audience** is a named set of rules over attributes such as `plan` or `region`, defined once per project and picked on any flag or environment. Rules are OR'd, the conditions inside a rule are AND'd, and matching is exact. Your application sends attributes as flat query parameters alongside `targetingKey`. See [Audiences](/guides/audiences/).
 
 ### Audit Logs
 
@@ -57,5 +57,5 @@ The **Caretaker** automatically classifies each flag to help you find ones that 
 - **Stale:** Fully rolled out and unchanged for more than **30 days** while still receiving high traffic.
 - **Dormant:** Has received **no evaluations for 60+ days**.
 
-Flagged flags get a **Caretaker** badge, and RocketFlag can generate a removal prompt for your AI coding agent to clean them out of your codebase. Caretaker is available on the **Teams** tier and above. See [Managing Stale Flags](../../guides/stale-flags) for the full workflow.
+Flagged flags get a **Caretaker** badge, and RocketFlag can generate a removal prompt for your AI coding agent to clean them out of your codebase. Caretaker is available on the **Teams** tier and above. See [Managing Stale Flags](/guides/stale-flags/) for the full workflow.
 

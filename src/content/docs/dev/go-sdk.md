@@ -87,7 +87,7 @@ flag, err := rf.GetFlag(ctx, flagKey, userContext)
 
 ### Custom Configuration
 
-Customize the client by passing functional options to `NewClient`:
+Customise the client by passing functional options to `NewClient`:
 
 ```go
 rf := rocketflag.NewClient(
@@ -116,7 +116,7 @@ rf := rocketflag.NewClient(rocketflag.WithCache(5 * time.Minute))
 flag, err := rf.GetFlag(ctx, "your-flag-id", rocketflag.UserContext{})
 ```
 
-You can override the TTL for a single call — or disable caching for that call — with `WithCallTTL`:
+You can override the TTL for a single call (or disable caching for that call) with `WithCallTTL`:
 
 ```go
 // Force a fresh fetch, bypassing the cache for this call.
@@ -126,7 +126,7 @@ flag, err := rf.GetFlag(ctx, "your-flag-id", nil, rocketflag.WithCallTTL(0))
 flag, err := rf.GetFlag(ctx, "your-flag-id", nil, rocketflag.WithCallTTL(10*time.Second))
 ```
 
-Caching is **opt-in** — without `WithCache` or a per-call override, every call goes directly to the API.
+Caching is **opt-in**: without `WithCache` or a per-call override, every call goes directly to the API.
 
 The cache holds at most 10,000 entries by default (`DefaultCacheMaxEntries`) and evicts the least recently used entry when full, preventing high-cardinality contexts (such as a `targetingKey` per user) from growing memory without bound. You can change this cap using `WithCacheMaxEntries`:
 

@@ -10,7 +10,7 @@ This approach uses **Group Flags**, allowing you to manage a single flag across 
 
 #### Setup
 1. Create a project and select **Multi Environment**.
-2. Click **Environment Labels** and add your environments (e.g., `dev`, `staging`, `prod`). **Note:** Environment names can only contain letters, numbers, hyphens, and underscores.
+2. Click **Environment Labels** and add your environments (e.g., `dev`, `staging`, `prod`; up to 7 labels per project). **Note:** Environment names can only contain letters, numbers, hyphens, and underscores.
 3. Create a **Group Flag**. You will be asked to set the initial state for each environment.
 
 #### Calling the API
@@ -49,6 +49,6 @@ const flag = await rocketflag.getFlag(flagId);
 We recommend **Multi-Environment Projects** for most teams. It reduces configuration overhead by keeping the Flag ID consistent across all environments, while still giving you the power to toggle features independently.
 
 ### Important: Renaming Environments
-If you rename an environment label in the RocketFlag UI, you **must** update the `env` parameter in your application code. The API will return a `404 Not Found` if it receives an environment name it doesn't recognize.
+If you rename an environment label in the RocketFlag UI, you **must** update the `env` parameter in your application code. If the API receives an environment name it doesn't recognise, it returns `200 OK` with `"enabled": false` (and does not record an evaluation hit).
 
 Renaming or removing an environment also affects any [API tokens](/api/management/) limited to that environment. Tokens store the environment name as configured when created, so requests from a token limited to a renamed or deleted environment are refused (and the token's page displays a **No longer exists** marker). The environment label editor warns you and asks for a second click to confirm before a rename or removal would break an active token.

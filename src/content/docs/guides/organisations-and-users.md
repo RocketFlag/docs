@@ -5,7 +5,7 @@ description: How to manage your team and workspace in RocketFlag.
 
 Managing your team effectively is key to a smooth feature flagging workflow. RocketFlag uses an **Organisation** model to group projects and people.
 
-> **Do I need an Organisation?** No. You can create [personal projects](/guides/projects-and-environments/#personal-vs-organisation-projects) (up to 3 on the free tier) and use the API and SDKs without ever creating one. Create an Organisation when you want to **work with a team** or use team features — inviting members, project sharing, the stale-flag Caretaker, analytics, and organisation-wide audit logs. You can [move existing personal projects into an Organisation](/guides/projects-and-environments/#moving-a-project-into-an-organisation) in one click.
+> **Do I need an Organisation?** No. You can create [personal projects](/guides/projects-and-environments/#personal-vs-organisation-projects) (up to 3 on the free Solo tier) and use the API and SDKs without ever creating one. Create an Organisation when you want to **work with a team** or use team features: inviting members, the stale-flag Caretaker, analytics, local evaluation, and organisation-wide audit logs. You can [move existing personal projects into an Organisation](/guides/projects-and-environments/#moving-a-project-into-an-organisation) in one click.
 
 ### Creating an Organisation
 
@@ -20,9 +20,8 @@ You can invite teammates to your Organisation to collaborate on projects.
 
 #### Inviting Members
 
-1. Within your Organisation dashboard, find the **Members** section in the navigation header.
-2. Click **Invite Member**.
-3. Enter their email address and select an initial role (**Admin**, **Editor**, **Contributor**, or **Viewer**):
+1. In the Organisation navigation bar, click **Invite**.
+2. Enter their email address, select an initial role (**Admin**, **Editor**, **Contributor**, or **Viewer**), and click **Send Invitation**:
    - **Admin:** Full management of projects, flags, environment labels, member invitations/roles (up to Admin), project sharing, and billing.
    - **Editor:** Can create projects, manage API tokens, and create, edit, toggle, and delete flags, group flags, and audiences.
    - **Contributor:** Can create, edit, and toggle flags, group flags, and audiences, but cannot delete them.
@@ -35,7 +34,7 @@ You can invite teammates to your Organisation to collaborate on projects.
 RocketFlag uses a ranked five-tier role hierarchy (`Owner > Admin > Editor > Contributor > Viewer`):
 
 - **Owner:** Complete control over the Organisation, including member roles, promoting/demoting Owners, and deleting the organisation. Every Organisation must retain at least one active Owner.
-- **Admin:** Can manage all projects, flags, group flags, environment labels, member invitations/roles (up to Admin), project sharing, and billing management (checkout, Stripe portal, plan changes, and cancellations). Can revoke or rotate any [API token](/api/management/). Cannot remove or demote Owners.
+- **Admin:** Can manage all projects (including deleting projects), flags, group flags, environment labels, member invitations/roles (up to Admin), organisation Audit Logs (Enterprise), and billing management (checkout, Stripe portal, plan changes, and cancellations). Can revoke or rotate any [API token](/api/management/). Cannot remove or demote Owners.
 - **Editor:** Can manage flag content end-to-end (create, update, toggle, and delete flags and group flags), create and update projects, create, edit and delete [audiences](/guides/audiences/), and create [API tokens](/api/management/) (and revoke or rotate their own). Cannot delete projects, change Organisation settings, or manage members.
 - **Contributor:** Can create, update, and toggle flags and group flags, and create and edit [audiences](/guides/audiences/). Cannot delete flags, group flags, audiences, or projects, create projects, create API tokens, change Organisation settings, or manage members.
 - **Viewer:** Read-only access to Organisation projects and flags, including the list of audiences. Cannot create, update, or toggle flags, nor change settings.
@@ -76,26 +75,30 @@ Organisations on the **Enterprise** tier can configure **SAML Single Sign-On (SS
 - **Seamless Sign-In:** Allows team members to sign in using your company's corporate identity provider (IdP).
 - **Domain Lookup:** Users entering an email address matching a configured SAML domain are automatically routed to your identity provider.
 
-### Organisation Tiers
+### Tiers
 
-RocketFlag offers several tiers to suit your needs:
+RocketFlag offers tiers for solo developers and teams (Organisations start on a 14-day Teams trial and do not have a free tier):
 
-| Feature                 | Free   | Teams     | Enterprise     |
-| :---------------------- | :----- | :-------- | :-------- |
-| **Seat Limit**          | 1 User | Unlimited | Unlimited |
-| **Multi-Env Flags**     | Yes    | Yes       | Yes       |
-| **Management API**      | No     | Yes (Preview) | Yes (Preview) |
-| **Audiences**           | No     | Yes (Preview) | Yes (Preview) |
-| **Analytics (7 days)**  | No     | Yes       | Yes       |
-| **Org-wide Audit Logs** | No     | No        | Yes       |
-| **Enterprise SAML SSO** | No     | No        | Yes       |
+| Feature                    | Solo (Free) | Teams         | Enterprise    |
+| :------------------------- | :---------- | :------------ | :------------ |
+| **Seat Limit**             | 1 User      | Unlimited     | Unlimited     |
+| **Multi-Env Flags**        | Yes         | Yes           | Yes           |
+| **Management API**         | No          | Yes (Preview) | Yes (Preview) |
+| **CLI & MCP Server**       | No          | Yes           | Yes           |
+| **Local Evaluation**       | No          | Yes           | Yes           |
+| **Audiences**              | No          | Yes (Preview) | Yes (Preview) |
+| **Caretaker (Stale Flags)** | No         | Yes           | Yes           |
+| **Analytics (up to 30 days)** | No       | Yes           | Yes           |
+| **Org-wide Audit Logs**    | No          | No            | Yes           |
+| **Enterprise SAML SSO**    | No          | No            | Yes           |
 
 ### Managing Billing
 
 Organisation **Owners and Admins** can view and manage subscription plans, activate trials, and update payment information from the **Billing** tab.
 
-- **Purchasing a plan:** You can subscribe to the **Teams** or **Enterprise** plan directly from the billing page using the **Get Teams** or **Get Enterprise** buttons. If you prefer to speak with our team first, click **Talk to someone** to email sales directly.
+- **Purchasing a plan:** You can subscribe to the **Teams** or **Enterprise** plan directly from the billing page using the **Subscribe to Teams** / **Upgrade to Teams** or **Get Enterprise** buttons. If you prefer to speak with our team first, click **Talk to someone** to email sales directly.
 - **Role permissions:** Billing management is available to Owners and Admins. Members with Editor, Contributor, or Viewer roles who cannot manage billing see an explanation of who in the organisation can manage billing.
+- **Cancelling or resuming:** Period-end cancellations and resuming a pending cancellation are handled directly in the **Billing** tab (**Cancel Subscription** / **Resume Subscription**).
 
 #### Self-Serve Billing Portal
 
@@ -104,7 +107,6 @@ Owners and Admins can click **Manage Payment Method** in Organisation Billing to
 - Switch self-serve between subscription plans (e.g., Teams and Enterprise)
 - Update credit card or payment details on file
 - Download past invoices and receipts
-- Schedule period-end cancellations or resume pending cancellations before the period ends
 
 Cancelling a subscription emails the organisation owner (and the Admin who scheduled the cancellation, if different) confirming the date access ends. When the paid period concludes, a second email confirms that the subscription has ended.
 
@@ -115,4 +117,4 @@ New Organisations automatically start on a **14-day free trial** of the Teams ti
 - The trial can be activated once per Organisation.
 - After 14 days, if no paid subscription is started, the Organisation enters a **write-locked** state.
 - While write-locked, creating new projects, creating flags, editing flag configurations across all environments, managing audiences, and creating or rotating API tokens are disabled across all project routes. Helpful banners and tooltips on console controls explain why actions are locked.
-- **Resource deletion and token revocation remain permitted** while write-locked so you can remove flags, group flags, or projects to wind down or clean up your workspace, and neutralize leaked API tokens, without needing to start a subscription first.
+- **Resource deletion and token revocation remain permitted** while write-locked so you can remove flags, group flags, or projects to wind down or clean up your workspace, and neutralise leaked API tokens, without needing to start a subscription first.

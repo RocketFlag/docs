@@ -3,7 +3,7 @@ title: Management API
 description: Read and change flags from the CLI, scripts, and CI with a bearer token. List projects, inspect credentials, and list, get, create, and patch flags over HTTPS.
 ---
 
-The Management API lets the [RocketFlag CLI](/dev/cli-and-mcp/), a deploy pipeline, or an internal tool read and change feature flags over HTTPS. It is small and flat: four flag endpoints, one projects endpoint, one introspection endpoint, and one session revocation endpoint, with JSON in and JSON out.
+The Management API lets the [RocketFlag CLI](/dev/cli-and-mcp/), a deploy pipeline, or an internal tool read and change feature flags over HTTPS. It is small and flat: four flag endpoints, one projects endpoint, one introspection endpoint, one session revocation endpoint, and two local-evaluation endpoints, with JSON in and JSON out.
 
 :::caution[Preview]
 API tokens and this API are a first iteration. They are marked **Preview** in the console and may change as we learn how teams use them. The changelog lists every change.
@@ -28,7 +28,9 @@ Every REST route lives under `/api/v1`. RocketFlag also hosts a stateless Stream
 | `GET /api/v1/flags/{id}` | Returns one flag | `read` |
 | `POST /api/v1/flags` | Creates a flag | `write` |
 | `PATCH /api/v1/flags/{id}` | Changes a flag's state | `write` |
-| `POST /mcp/v1` | Stateless Streamable HTTP MCP server for AI coding assistants | `read` (tool-dependent) |
+| `GET /api/v1/snapshot` | Returns a project evaluation snapshot (`ETag` / `304`) | `read` (`rf_...` project token only) |
+| `POST /api/v1/snapshot/hits` | Reports aggregated local-evaluation hit counts | `read` (`rf_...` project token only) |
+| `POST /mcp/v1` | Stateless Streamable HTTP MCP server for AI coding assistants | `read` (tool-dependent, `rf_...` only) |
 
 There is no delete, no rename, and no way to edit a flag's description or tags through the API. Those stay in the console. Audience definitions are also managed in the console: the API only lets you attach or detach an audience on a flag with `audienceId`.
 
@@ -131,7 +133,9 @@ curl https://api.rocketflag.app/api/v1/token \
   },
   "permission": "write",
   "environments": ["staging"],
-  "expiresAt": 1798675200000
+  "expiresAt": 1798675200000,
+  "createdBy": "usr_a1b2c3d4",
+  "createdByName": "Alex Rivera"
 }
 ```
 
@@ -142,6 +146,8 @@ curl https://api.rocketflag.app/api/v1/token \
 | `permission` | `read` or `write`. |
 | `environments` | The environments the project token is limited to (`string[]`). An empty array (`[]`) means the token is unrestricted and can access every environment. Never `null`. |
 | `expiresAt` | Unix time in milliseconds. `0` means the token never expires. |
+| `createdBy` | Optional user ID of the member who created the token (`omitempty`). |
+| `createdByName` | Optional display name of the member who created the token (`omitempty`). |
 
 ### With a user CLI session (`rfu_...`)
 
@@ -295,6 +301,7 @@ Every endpoint that returns a flag uses the same shape. `id`, `name`, `tags` (al
 {
   "id": "Gp9rS5dH1jXe6UaM0fTw",
   "name": "new-checkout",
+  "tags": [],
   "kind": "groupflag",
   "environments": {
     "production": {
@@ -312,6 +319,7 @@ Every endpoint that returns a flag uses the same shape. `id`, `name`, `tags` (al
       "updatedAt": 1790730000000
     }
   },
+  "createdAt": 1790720000000,
   "updatedAt": 1790730000000
 }
 ```
@@ -340,12 +348,14 @@ curl "https://api.rocketflag.app/api/v1/flags/Gp9rS5dH1jXe6UaM0fTw?env=staging" 
 {
   "id": "Gp9rS5dH1jXe6UaM0fTw",
   "name": "new-checkout",
+  "tags": [],
   "kind": "groupflag",
   "environment": "staging",
   "enabled": true,
   "trafficPercentage": 100,
   "cohorts": ["qa-team"],
   "audienceId": "k3j9x2m7q1pz",
+  "createdAt": 1790720000000,
   "updatedAt": 1790730000000
 }
 ```
@@ -418,11 +428,13 @@ curl -X PATCH "https://api.rocketflag.app/api/v1/flags/Zt4nQ8wK2mVx7LpB3hYc" \
   "flag": {
     "id": "Zt4nQ8wK2mVx7LpB3hYc",
     "name": "new-checkout",
+    "tags": [],
     "kind": "flag",
     "enabled": true,
     "trafficPercentage": 50,
     "cohorts": ["beta-testers"],
     "audienceId": null,
+    "createdAt": 1790720000000,
     "updatedAt": 1790733600000
   }
 }
@@ -542,7 +554,7 @@ The hosted MCP server exposes six management-plane tools:
 
 | Tool | Token permission | Description |
 | :--- | :--- | :--- |
-| `whoami` | `read` | Inspects the active token, project ID and mode, allowed environments, and stale-environment warnings. Call this first. |
+| `whoami` | `read` | Inspects the active token, project ID and mode, allowed environments, stale-environment warnings, and optional token creator metadata (`createdBy`, `createdByName`). Call this first. |
 | `list_flags` | `read` | Lists all flags in the project, optionally filtered by exact flag name (`name`) or creator (`creator`: `me`, creator display name, or user ID). |
 | `get_flag` | `read` | Fetches a flag by ID (`id`), optionally projected to a specific environment (`env`). |
 | `create_flag` | `write` | Creates a new flag. Accepts top-level properties on single-environment projects or an `environments` map on multi-environment projects. |
@@ -576,7 +588,7 @@ Every error from `/api/v1` and `/mcp/v1` has the same body:
 | `400` | The body or query failed validation (every problem is listed), a patch is empty or has an unknown or null key, `X-RocketFlag-Project` is missing on a user CLI session request or conflicts with a project token, or the request does not fit the project type (missing or unneeded `env`, unknown environment). | [Auth](#auth), [Patch](#patch), [Create](#create) |
 | `401` | Missing, malformed, unknown, revoked, or expired token or user CLI session. | [Auth](#auth) |
 | `402` | For `rf_...` project tokens: the organisation is not on the Teams or Enterprise plan (or an active Teams trial), or its subscription has lapsed. For `rfu_...` user sessions: the organisation is write-locked on a write request, or a write attaches an `audienceId` on a project without Teams eligibility. | [Auth](#auth) |
-| `403` | A read-only token or `Viewer` user on a write route, or an environment outside a project token's list. The detail names the environment or the permission. | [Security](#security) |
+| `403` | A read-only token or `Viewer` user on a write route, an environment outside a project token's list, or calling `/mcp/v1` or `/api/v1/snapshot*` with an `rfu_...` user CLI session. The detail names the environment, permission, or token requirement. | [Security](#security) |
 | `404` | No such flag, or it belongs to another project (or a project the user cannot access). Also any path under `/api/v1` or `/mcp/v1` that does not exist. | [Get](#get) |
 | `405` | Calling `/mcp/v1` with an unsupported method (e.g. `GET` or `DELETE`). Supported methods are `POST` and `OPTIONS`. | [MCP](#mcp) |
 | `413` | The request body is larger than 1 MiB. | [Create](#create), [Patch](#patch), [MCP](#mcp) |

@@ -15,7 +15,7 @@ https://api.rocketflag.app
 
 This reference covers the **public Evaluation API** used by your applications to read flag state. It requires no account credentials. Flags are addressed by their **Flag ID**. It is safe to call from frontend, backend, and client-side code.
 
-> The **Management API** (reading and changing flag state from scripts and CI) is a separate, authenticated API that is available with API tokens. It is documented in the [Management API reference](/api/management/). The wider set of console endpoints (projects, organisations and so on) remains private and is not part of any public reference.
+> The **Management API** (reading and changing flag state from scripts and CI, plus token-authenticated local-evaluation snapshot and hit-reporting endpoints) is a separate, authenticated API that is available with API tokens. It is documented in the [Management API reference](/api/management/). The wider set of console endpoints (projects, organisations and so on) remains private and is not part of any public reference.
 
 ---
 
@@ -71,7 +71,6 @@ curl "https://api.rocketflag.app/v1/flags/ABC123def456?targetingKey=user-42&plan
 
 #### Error Responses
 - **400 Bad Request:** Returned if the `cohort` query string could not be decoded, usually because it contains special characters (such as `+`) that weren't URL-encoded. The response body explains how to fix it. Always URL-encode cohort values.
-- **403 Forbidden:** Returned when access to the flag is not permitted.
 - **404 Not Found:** Returned if the `flag_id` does not exist, or if `env` is missing for a Group Flag. An unknown environment returns `enabled: false`.
 - **500 Internal Server Error:** Returned if an unexpected error occurs on the server.
 
@@ -102,7 +101,7 @@ See [Sticky rollouts](/guides/feature-flags/#sticky-rollouts) for the properties
 4. If there is no audience but cohorts are configured, return `false`.
 5. Apply the percentage: 100 or more is `true`, otherwise bucket the key, or roll randomly if there is no key.
 
-See [Audiences](/guides/audiences/#how-a-flag-is-evaluated) for detail. Audiences are served by the evaluation service release that carries them; an older release ignores the audience and serves the flag as if none were set.
+See [Audiences](/guides/audiences/#how-a-flag-is-evaluated) for detail.
 
 ---
 
@@ -136,5 +135,5 @@ A project with no flags returns an empty list, `[]`.
 
 #### Error Responses
 - **400 Bad Request:** Returned if the `cohort` query string could not be decoded, the same as for a single flag. Earlier versions answered with an empty list instead, which looked like a project with no flags. Always URL-encode cohort values.
-- A `project_id` that does not exist is not an error: the route returns `200 OK` with an empty list, the same as a project with no flags.
+- **404 Not Found:** Returned if the `project_id` does not exist. (An existing project with no flags returns `200 OK` with `[]`.)
 - **500 Internal Server Error:** Returned if an unexpected error occurs on the server.

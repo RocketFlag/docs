@@ -17,7 +17,30 @@ Write your scripts to ignore fields they do not recognise, and they will keep wo
 
 ---
 
-### Unreleased (Local Evaluation)
+### 2.14.0
+
+Released 9 December 2026.
+
+#### Management API & Hosted MCP Server
+
+- **Flag and token creator attribution:** `PublicFlag` responses now include `tags` (always `[]` when empty), `createdAt`, and optional `description`, `createdBy`, `createdByName`, and `createdViaApi` (`true` when created with an `rf_...` project API token). `GET /api/v1/token` for `rf_...` tokens and MCP `whoami` also include optional `createdBy` and `createdByName`.
+- **Creator filtering:** `GET /api/v1/flags` and MCP `list_flags` now accept an optional `creator` filter (`me`, creator display name substring, or user ID).
+
+---
+
+### 2.13.2
+
+Released 9 December 2026.
+
+#### Management API
+
+- **Contributor role write access:** Organisation members with the `Contributor` role calling with an `rfu_...` user CLI session now have `write` access on `GET /api/v1/projects`, `GET /api/v1/token`, `POST /api/v1/flags`, and `PATCH /api/v1/flags/{id}` (matching their console ability to create, edit, and toggle flags without deleting them).
+
+---
+
+### 2.13.0
+
+Released 7 December 2026, alongside `@rocketflag/node-sdk` 1.5.0, `go-sdk` v2.1.0, and `python-sdk` 1.0.0.
 
 #### Management API
 

@@ -68,8 +68,10 @@ flag = rocketflag.get_flag("ABC123def456", {"env": "production"})
 ### Custom Configuration
 
 ```python
-rocketflag = create_client("v1", "https://your-custom-proxy.com")
+rocketflag = create_client("v1", "https://your-custom-proxy.com", timeout_seconds=5.0)
 ```
+
+HTTP requests default to a `10.0`-second timeout (`timeout_seconds`). You can set it on `Client(...)` / `create_client(...)` or override it per call on `get_flag(..., timeout_seconds=...)` and `get_flag_async(..., timeout_seconds=...)`.
 
 ### Caching Responses
 
@@ -128,9 +130,11 @@ except NetworkError as err:
     print(f"Network Error: {err}")
 ```
 
-- `APIError` — non-OK HTTP status (includes `status` / `status_text`). A `404` means the flag ID is unknown.
-- `InvalidResponseError` — body is not JSON or not a flag object.
-- `NetworkError` — connection failure.
+- `APIError`: non-OK HTTP status (includes `status` / `status_text`). A `404` means the flag ID is unknown.
+- `InvalidResponseError`: body is not JSON or not a flag object.
+- `NetworkError`: connection failure.
+
+All three inherit from `RocketFlagError` if you want to catch any SDK error with a single `except RocketFlagError:`.
 
 ### Source
 
