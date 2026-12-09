@@ -18,7 +18,7 @@ For server workloads that want zero-latency in-memory evaluation and resilience 
 ### Resilience behaviour
 
 - **Transient errors (`5xx`, timeouts, `429`, or `402` from a lapsed trial):** The SDK keeps serving the last-known snapshot in memory and retries with exponential backoff.
-- **Cold start before the first snapshot arrives:** By default (`fallbackToRemote: true`), calls evaluate through the public remote `GET` endpoint until the snapshot loads. Set `fallbackToRemote: false` to fail closed if no snapshot is ready, or pass `bootstrapSnapshot` for instant zero-network startup.
+- **Cold start before the first snapshot arrives:** By default (`fallbackToRemote: true`), calls evaluate through the public remote `GET` endpoint until the snapshot loads. Set `fallbackToRemote: false` to fail closed if no snapshot is ready, or pass `bootstrapSnapshot` for instant zero-network startup (option names follow each SDK's naming convention: see [Node SDK](/dev/node-sdk/#local-evaluation-teams), [Go SDK](/dev/go-sdk/#local-evaluation-teams), and [Python SDK](/dev/python-sdk/#local-evaluation-teams)).
 
 ### Security: server SDKs only
 

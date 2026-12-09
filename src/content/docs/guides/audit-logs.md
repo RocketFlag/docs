@@ -18,18 +18,18 @@ An audit entry is created for significant actions across flags and organisation 
 ### Viewing Audit Logs
 
 #### Flag-Level Logs
-To see the history of a specific flag:
+Flag-level audit logs require the **Teams** tier or above. To see the history of a specific flag:
 1. Navigate to the project containing the flag.
 2. Click on the flag name in the table to open the slide-over **Flag Inspector** drawer.
-3. Select the **Telemetry & SDK Snippet** tab to view the **Activity** feed.
+3. For **Single Flags**, select the **Activity** tab. For **Group Flags**, select the **Audit History** tab.
 4. A list of all historical changes for that flag will be displayed, including the action, the data changed, the timestamp, and the author. Expanding an entry shows a highlighted diff: removed values in red, added values in green, and unchanged fields dimmed out.
 
 #### Organisation-Level Logs (Enterprise Tier)
 Organisations on the **Enterprise** tier have access to a global audit feed. This allows Owners and Admins to monitor activity across the entire workspace.
-- **Access:** Found in the main navigation bar under **Audit Logs**.
+- **Access:** Found in the **Organisation navigation bar** under **Audit Logs**.
 - **Diff View:** Expanding any log entry shows a highlighted diff of changes, making it easy to spot additions, deletions, and moves.
-- **Filtering:** You can filter the logs by **Project**, **Author** (email), and **Date Range**.
-- **Export:** Audit logs can be viewed in the dashboard to maintain a complete trail of all configuration changes.
+- **Filtering:** You can filter the logs by **Search Term** (Action, ID, or Type), **Project**, **Author**, and **Limit** (20, 50, or 100 entries).
+- **Export:** Click **Export CSV** to download the filtered audit log entries as a CSV file.
 
 #### Retention and Account Deletion
 

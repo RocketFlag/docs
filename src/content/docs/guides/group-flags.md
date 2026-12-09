@@ -9,7 +9,7 @@ description: Managing flags across multiple environments.
 
 1. Enter a **Multi-Environment Project**.
 2. Click **New Group Flag**.
-3. Provide a **Name**, **Description**, and optional **Tags** to categorize and filter your flags.
+3. Provide a **Name**, **Description**, and optional **Tags** to categorise and filter your flags.
 4. Configure the settings for each of your defined environments (Enabled state, Audience, per-environment cohort overrides under **Environment Always on for**, and Rollout percentage).
 5. Click **Create**.
 
@@ -18,7 +18,7 @@ description: Managing flags across multiple environments.
 The core benefit of Group Flags is environment isolation. Each environment you've added to the flag can be managed independently.
 
 #### Environment Scope Bar
-Above the Group Flags table, the **Environment Scope Bar** displays `ALL ENVS` alongside pills for each defined environment label with live active counts. You can either view all environments stacked in aligned horizontal lanes or select a specific environment pill (such as `prod` or `staging`) to isolate that environment across all flags in the project.
+Above the Group Flags table, the **Environment Scope Bar** displays `ALL ENVS` alongside pills for each defined environment label with live active counts. You can either view all environments stacked in aligned horizontal lanes or select a specific environment pill (such as `prod` or `staging`) to isolate that environment across all flags in the project. You can also search by name, ID, description, tag, or creator, and filter by creator using the **Creator** dropdown.
 
 #### Per-Environment Toggles
 In the Group Flags table, each environment lane features its own toggle switch. Toggling "on" for `dev` will not affect the `prod` state. Non-production toggles update immediately, while toggling a flag off in a production environment prompts for confirmation.
@@ -42,11 +42,13 @@ You can define specific cohorts for an environment (shown in the console as **Al
 
 ### Inspecting and Editing Flags
 
-Clicking any group flag row opens the slide-over **Flag Inspector Drawer**, organised into two tabs:
-- **Targeting & Rollout:** Live per-environment switches, rollout sliders, global cohort chip management, audience summaries, and evaluation precedence order.
-- **Telemetry & SDK Snippet:** Real-time evaluation charts, the immutable activity audit log, and ready-to-copy API and SDK integration snippets.
+Clicking any group flag row opens the slide-over **Flag Inspector Drawer**, which displays inline creator attribution (`Created by`) in the header and up to four tabs:
+- **Environments & Targeting:** Live per-environment switches, rollout sliders, global cohort chip management, audience summaries, and evaluation precedence order.
+- **Telemetry & SDK Snippet:** Real-time evaluation charts and ready-to-copy API and SDK integration snippets.
+- **Audit History:** (Teams tier and above) The immutable activity audit log for the group flag.
+- **Caretaker:** (Shown when the flag is stale, dormant, or snoozed) Stale-flag status, owner attribution, and environment-aware removal prompts.
 
-An **Edit Flag** button in the drawer header opens the edit modal directly.
+The drawer footer includes **Save Changes** for inline edits and **Advanced** to open the full multi-environment edit modal.
 
 
 ### Targeting Environments via API

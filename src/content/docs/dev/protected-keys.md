@@ -12,4 +12,4 @@ Protected Keys previously allowed you to require a shared secret in front of a f
 ### Upgrading from Protected Keys
 
 - **Console:** The **Protected Key** field is no longer present when creating or editing flags.
-- **API & SDKs:** Evaluation requests no longer require or validate the `key` query parameter or `x-rocketflag-key` header. If your application code passes a `key` parameter or context, you can safely remove it. Flag state is evaluated strictly by Flag ID, environment, and user cohort.
+- **API & SDKs:** Evaluation requests no longer require or validate the `key` query parameter or `x-rocketflag-key` header. If your application code passes a `key` parameter or context, you can safely remove it. Flag state is evaluated by Flag ID, environment, cohort, targeting key, and audience attributes.

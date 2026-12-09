@@ -6,16 +6,16 @@ description: Get up and running with RocketFlag in 5 minutes.
 Welcome to RocketFlag! This guide will walk you through the process of setting up your first feature flag and evaluating it in your application.
 
 ### Step 1: Create a Project
-Projects group related flags. When you first sign in you can create a project straight away — no setup required.
+Projects group related flags. When you first sign in you can create a project straight away, with no setup required.
 
 You have two options:
 
 - **Personal project (quickest):** owned by just you. Perfect for trying RocketFlag, side projects, or solo development. The free tier includes up to **3 personal projects**.
-- **Organisation project:** owned by an Organisation (a shared workspace) so you can invite teammates and use team features. Choose this if you're working with others — see [Organisations & Users](/guides/organisations-and-users/).
+- **Organisation project:** owned by an Organisation (a shared workspace) so you can invite teammates and use team features. Choose this if you're working with others (see [Organisations & Users](/guides/organisations-and-users/)).
 
 For this guide a **personal project** is perfectly fine; you can always [move it into an Organisation later](/guides/projects-and-environments/#moving-a-project-into-an-organisation) without changing your flag IDs.
 
-1. On your dashboard, click **New Project**.
+1. On your dashboard, click **New Personal Project** (or **New Project** inside an Organisation).
 2. Give it a name (e.g., "Web App").
 3. For this guide, select **Single Environment**.
 4. Set the environment name to `production`.
@@ -52,5 +52,5 @@ curl https://api.rocketflag.app/v1/flags/{FLAG_ID}
 ### Next Steps
 - [Learn about Multi-Environment Projects](/guides/environment-management/)
 - [Explore Advanced Targeting with Cohorts](/intro/concepts/#cohorts)
-- [Install an SDK](/dev/api-reference/)
+- Install an SDK: [Node.js](/dev/node-sdk/), [React](/dev/react-sdk/), [Go](/dev/go-sdk/), or [Python](/dev/python-sdk/) (or call the [Evaluation API](/dev/api-reference/) directly)
 - [Manage flags from the terminal with the CLI](/dev/cli-getting-started/)

@@ -14,7 +14,7 @@ Feature flags are the building blocks of RocketFlag. They allow you to toggle fe
    - **Description:** (Optional) Explain what this flag controls (up to 250 characters; free text and formatting accepted).
    - **Enabled:** The initial state of the flag.
    - **Traffic Percentage:** Set to 100 for a full release, or lower for a partial rollout. Partial rollouts are [sticky per user](#sticky-rollouts).
-   - **Tags:** (Optional) Add labels to categorize and filter your flags (e.g., `frontend`, `v2-release`).
+   - **Tags:** (Optional) Add labels to categorise and filter your flags (e.g., `frontend`, `v2-release`).
    - **Cohorts:** (Optional) A list of specific user identifiers that always get the enabled value.
 4. Click **Create**.
 
@@ -31,8 +31,9 @@ You can quickly find flags in the flags table using the search filter. The searc
 - **ID:** The unique flag ID.
 - **Description:** Text within the flag's description.
 - **Tags:** Any tags assigned to the flag (supported on both single flags and group flags).
+- **Creator:** The name or identifier of the user or API token that created the flag.
 
-When a project has flags identified as stale by the [Caretaker](/guides/stale-flags/), an **Only show stale flags** toggle switch appears next to the search bar to let you quickly narrow the view down to flags ready for retirement.
+Use the **Creator** filter dropdown next to the search bar to narrow the list to **All**, **Created by me**, or a specific creator (with flag counts). When a project has flags identified as stale by the [Caretaker](/guides/stale-flags/), an **Only show stale flags** toggle switch also appears next to the search bar to let you quickly narrow the view down to flags ready for retirement.
 
 
 #### Partial Rollouts (Traffic Percentage)
@@ -79,9 +80,11 @@ Cohorts are an exact list of people. To target by attributes such as plan or reg
 ### Inspecting Flags & Audit History
 To view the configuration, telemetry, or full history of changes for any flag:
 1. Click on the flag in the flags table to open the slide-over **Flag Inspector** drawer.
-2. The drawer provides two tabs:
-   - **Targeting & Rollout:** View and adjust targeting rules, live toggles, percentage rollout sliders, and cohort chips.
-   - **Telemetry & SDK Snippet:** View evaluation charts, code integration snippets, and the immutable **Activity** feed showing every change made to that flag, including who made the change and when (with expandable diffs).
+2. The top section displays the flag's details (including inline `Created by` attribution), **Configured Traffic Percent**, **Hit Ratio**, and the **Usage** chart card directly.
+3. Below the summary, use the tabs to inspect deeper details:
+   - **Sample Usage:** Ready-to-copy SDK and HTTP integration snippets.
+   - **Activity:** (Teams tier and above) The immutable audit feed showing every change made to that flag, including who made the change and when (with expandable diffs).
+   - **Caretaker:** (Shown when the flag is stale, dormant, or snoozed) Stale-flag status, owner attribution, and removal prompt generation.
 
-An **Edit Flag** button in the drawer header lets you transition directly into editing.
+An **Edit Flag** button in the drawer footer lets you transition directly into editing.
 

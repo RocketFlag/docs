@@ -183,7 +183,7 @@ rocketflag whoami --json
 ```
 
 - **With a user CLI session (`rfu_...`):** Shows your account name and email, session device name and ID, 7-day expiry timestamp, and (when a project is selected via `--project`, `ROCKETFLAG_PROJECT`, or `.rocketflag.json`) the resolved project name, ID, mode, permission (`read` or `write`), and configured environments.
-- **With a project API token (`rf_...`):** Shows the token's name, ID, permission (`read` or `write`), project name and ID, project mode (`single-environment` or `multi-environment`), configured project environments, token-allowed environments, and expiry.
+- **With a project API token (`rf_...`):** Shows the token's name, ID, permission (`read` or `write`), project name and ID, project mode (`single-environment` or `multi-environment`), configured project environments, token-allowed environments, `Created by` attribution (when available), and expiry.
 
 ### `rocketflag init`
 
@@ -307,6 +307,19 @@ rocketflag flags eval Gp9rS5dH1jXe6UaM0fTw \
 | `--attr <key=value>` | Custom attribute for [audience](/guides/audiences/) matching (repeatable). Values `true` and `false` are sent as booleans. |
 | `--json` | Output the `{ id, name, enabled }` evaluation response as JSON. |
 
+### `rocketflag update`
+
+Checks for a newer `@rocketflag/cli` release on npm and updates the global CLI installation (alias: `rocketflag upgrade`).
+
+```bash
+rocketflag update
+rocketflag update --check
+rocketflag update --check --json
+```
+
+- Pass `--check` to report whether a newer version is available without installing it.
+- In interactive terminals, the CLI also checks for updates at most once every 24 hours; set `ROCKETFLAG_NO_UPDATE_CHECK=1` or `CI=true` to suppress the notice.
+
 ---
 
 ## JSON output and exit codes
@@ -389,7 +402,7 @@ The hosted MCP endpoint at `https://api.rocketflag.app/mcp/v1` registers six man
 
 | Tool | Token permission | Inputs | What it does |
 | :--- | :--- | :--- | :--- |
-| `whoami` | `read` | *(none)* | Returns the token's permission, project ID and name, whether the project is single-environment or multi-environment, configured project environments, allowed token environments, and any stale environment warnings. Agents should call this first. |
+| `whoami` | `read` | *(none)* | Returns the token's permission, project ID and name, whether the project is single-environment or multi-environment, configured project environments, allowed token environments, optional token creator metadata (`createdBy`, `createdByName`), and any stale environment warnings. Agents should call this first. |
 | `list_flags` | `read` | `name?` (`string`), `creator?` (`string`) | Lists all flags in the project, optionally filtered by exact flag name or creator (`me`, display name, or user ID). |
 | `get_flag` | `read` | `id` (`string`), `env?` (`string`) | Fetches a flag by ID, optionally projected to a single environment on multi-environment projects. |
 | `create_flag` | `write` | `name` (`string`), `description?`, `tags?`, `enabled?`, `trafficPercentage?`, `cohorts?`, `audienceId?`, `environments?` | Creates a new flag. Uses top-level state fields on single-environment projects and an `environments` map on multi-environment projects. |

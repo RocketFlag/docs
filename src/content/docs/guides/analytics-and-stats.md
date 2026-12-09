@@ -7,15 +7,15 @@ RocketFlag provides built-in analytics to help you understand how your features 
 
 ### How it Works
 
-Every time a flag is evaluated via the RocketFlag API or SDK, the result (enabled or disabled) is recorded. This data is aggregated and processed to provide real-time insights into your feature rollouts.
+Every time a flag is evaluated via the RocketFlag API or SDK, the result (enabled or disabled) is recorded. Server SDKs using [Local Evaluation](/guides/local-evaluation/) also flush aggregated hit counts (`POST /api/v1/snapshot/hits`, every 60 seconds by default) so dashboard charts remain accurate. This data is aggregated and processed to provide real-time insights into your feature rollouts.
 
 ### Viewing Stats
 
 To view the analytics for a flag:
 1. Navigate to your project.
 2. Click on the flag name in the flags table to open the slide-over **Flag Inspector** drawer.
-3. Select the **Telemetry & SDK Snippet** tab. If analytics are enabled for your organisation, the usage data and charts will be displayed directly in the drawer. 
-4. Data is shown for the **last 7 days**.
+3. For **Single Flags**, the **Usage** card and **Hit Ratio** appear directly at the top of the drawer. For **Group Flags**, select the **Telemetry & SDK Snippet** tab.
+4. Data is shown for the **last 7 days** (while the project dashboard cockpit supports 24-hour, 7-day, and 30-day ranges).
 
 ### Key Metrics
 

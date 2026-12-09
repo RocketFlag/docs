@@ -28,4 +28,4 @@ if (flag.isEnabled()) {
 
 ### Building your own SDK?
 
-The RocketFlag API is a simple REST API — see the [API Reference](/dev/api-reference/) to get started. If you've built an SDK you'd like listed here, open a pull request against the [docs repository](https://github.com/RocketFlag/docs).
+The RocketFlag API is a simple REST API; see the [API Reference](/dev/api-reference/) to get started. If you've built an SDK you'd like listed here, open a pull request against the [docs repository](https://github.com/RocketFlag/docs).

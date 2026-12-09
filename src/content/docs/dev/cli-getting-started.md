@@ -38,27 +38,28 @@ rocketflag --help
 ```
 
 ```text
-rocketflag v1.2.0 - RocketFlag command-line interface
+rocketflag v1.3.1 - RocketFlag command-line interface
 
 Usage:
   rocketflag <command> [options]
 
 Commands:
-  login                         Sign in via browser or save an API token to ~/.config/rocketflag/config.json
+  login                         Authenticate in your browser (or via --token) and save credentials
   logout                        Revoke active CLI session and remove saved credentials
   whoami                        Inspect active session or API token, permissions, and project environments
-  projects list                 List projects accessible to the authenticated credential
+  projects list                 List projects accessible to your account or API token
   init                          Initialise .rocketflag.json in the current repository
-  flags list [--name <exact>]   List feature flags in the project
+  flags list [--name <exact>] [--creator <me|name|id>]  List feature flags in the project
   flags get <id> [--env <env>]  Fetch details for a feature flag
   flags create <name> [options] Create a new feature flag
   flags update <id> [options]   Update a feature flag's state, percentage, cohorts, or audience
   flags toggle <id> [options]   Toggle a feature flag on or off
   flags eval <id> [options]     Evaluate a feature flag via the public Evaluation API
+  update [--check]              Check for a newer CLI version and update @rocketflag/cli
 
 Global options:
-  --token <rf_...|rfu_...>      Override API token or user session token (or set ROCKETFLAG_TOKEN)
   --project <id>                Override target project ID (or set ROCKETFLAG_PROJECT)
+  --token <rf_...|rfu_...>      Override API token or user session token (or set ROCKETFLAG_TOKEN)
   --env <name>                  Override target environment (or set ROCKETFLAG_ENV)
   --api-url <url>               Override API base URL (or set ROCKETFLAG_API_URL)
   --json                        Output machine-readable JSON
@@ -176,11 +177,12 @@ rocketflag flags list
 ```
 
 ```text
-ID                    NAME          KIND        STATE / ENVIRONMENTS
-Gp9rS5dH1jXe6UaM0fTw  checkout_v2   groupflag   dev:on(100%), test:off(100%), prod:off(100%)
+ID                    NAME          KIND        CREATOR        STATE / ENVIRONMENTS
+Gp9rS5dH1jXe6UaM0fTw  checkout_v2   groupflag   Alex Rivera    dev:on(100%), test:off(100%), prod:off(100%)
 ```
 
 - Filter to an exact flag name with `rocketflag flags list --name checkout_v2`.
+- Filter by creator with `rocketflag flags list --creator me` (or pass a display name or user ID).
 - Target a different project without changing `.rocketflag.json` by passing `--project <id>`.
 
 To inspect a single flag in detail, pass its `<id>` to `rocketflag flags get`:
@@ -195,6 +197,7 @@ Because `.rocketflag.json` defines `"defaultEnv": "dev"`, `flags get` automatica
 ID: Gp9rS5dH1jXe6UaM0fTw
 Name: checkout_v2
 Kind: groupflag
+Creator: Alex Rivera
 Environment: dev
 Enabled: true
 Traffic percentage: 100%

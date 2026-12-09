@@ -3,7 +3,7 @@ title: Node.js SDK
 description: Using the RocketFlag SDK in your Node.js or JavaScript applications.
 ---
 
-The RocketFlag Node.js SDK provides a convenient wrapper around the RocketFlag API, handling authentication, caching, and environment configuration for you.
+The RocketFlag Node.js SDK provides a convenient wrapper around the RocketFlag API, handling caching, timeouts, and environment configuration (plus optional token-authenticated local evaluation). Requires **Node.js 18 or newer**.
 
 ### Installation
 
@@ -15,7 +15,7 @@ npm install @rocketflag/node-sdk
 
 ### Basic Usage
 
-Import and initialize the client:
+Import and initialise the client:
 
 ```javascript
 import createRocketflagClient from "@rocketflag/node-sdk";
@@ -75,7 +75,7 @@ const flag = await rocketflag.getFlag(flagId, {
 
 ### Custom Configuration
 
-You can customize the API URL or version if necessary:
+You can customise the API URL or version if necessary:
 
 ```javascript
 const apiVersion = "v1";
@@ -95,14 +95,14 @@ const rocketflag = createRocketflagClient(undefined, undefined, { ttlSeconds: 30
 const flag = await rocketflag.getFlag("ABC123def456", { cohort: "beta" });
 ```
 
-Override the TTL for a single call, or disable caching for that call by passing `0`:
+Override the TTL, request timeout (`timeoutMs`), or pass an `AbortSignal` (`signal`) for a single call (or disable caching for that call by passing `ttlSeconds: 0`):
 
 ```javascript
 // Force a fresh fetch, bypassing the cache.
 const flag = await rocketflag.getFlag("ABC123def456", {}, { ttlSeconds: 0 });
 
-// Use a shorter TTL just for this call.
-const flag = await rocketflag.getFlag("ABC123def456", {}, { ttlSeconds: 10 });
+// Use a shorter TTL and a 2-second timeout just for this call.
+const flag = await rocketflag.getFlag("ABC123def456", {}, { ttlSeconds: 10, timeoutMs: 2000 });
 ```
 
 Caching is **opt-in**: without a client default or per-call TTL, every call goes to the API. Each distinct context is its own cache entry, so a `targetingKey` per user means an entry per user. The cache holds at most 10,000 entries by default and evicts the least recently used (LRU) entry when full. You can configure this limit with `maxEntries`:
@@ -139,9 +139,9 @@ await rocketflag.close();
 
 The SDK can throw three typed errors:
 
-- `APIError` — the API returned a non-ok response. Carries the `status` and `statusText`.
-- `InvalidResponseError` — the response wasn't valid JSON or didn't match the expected shape.
-- `NetworkError` — a network failure, such as a dropped connection.
+- `APIError`: the API returned a non-ok response. Carries the `status` and `statusText`.
+- `InvalidResponseError`: the response wasn't valid JSON or didn't match the expected shape.
+- `NetworkError`: a network failure, such as a dropped connection.
 
 ```javascript
 import { APIError, InvalidResponseError, NetworkError } from "@rocketflag/node-sdk/errors";
