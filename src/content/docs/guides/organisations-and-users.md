@@ -22,20 +22,22 @@ You can invite teammates to your Organisation to collaborate on projects.
 
 1. Within your Organisation dashboard, find the **Members** section in the navigation header.
 2. Click **Invite Member**.
-3. Enter their email address and select an initial role (**Admin**, **Editor**, or **Viewer**):
+3. Enter their email address and select an initial role (**Admin**, **Editor**, **Contributor**, or **Viewer**):
    - **Admin:** Full management of projects, flags, environment labels, member invitations/roles (up to Admin), project sharing, and billing.
-   - **Editor:** Can create, update, and toggle flags, group flags, and project content.
+   - **Editor:** Can create projects, manage API tokens, and create, edit, toggle, and delete flags, group flags, and audiences.
+   - **Contributor:** Can create, edit, and toggle flags, group flags, and audiences, but cannot delete them.
    - **Viewer:** Read-only access to projects and flags.
 
 > **Note on Owner Role:** The **Owner** role cannot be selected on initial invitation. To grant Owner status, invite the user first and promote them from the **Members** list once their status becomes Active.
 
 #### Roles & Permissions
 
-RocketFlag uses a ranked four-tier role hierarchy (`Owner > Admin > Editor > Viewer`):
+RocketFlag uses a ranked five-tier role hierarchy (`Owner > Admin > Editor > Contributor > Viewer`):
 
 - **Owner:** Complete control over the Organisation, including member roles, promoting/demoting Owners, and deleting the organisation. Every Organisation must retain at least one active Owner.
 - **Admin:** Can manage all projects, flags, group flags, environment labels, member invitations/roles (up to Admin), project sharing, and billing management (checkout, Stripe portal, plan changes, and cancellations). Can revoke or rotate any [API token](/api/management/). Cannot remove or demote Owners.
-- **Editor:** Can manage flag content (create, update, toggle flags and group flags). Can create, edit and delete [audiences](/guides/audiences/), and create [API tokens](/api/management/) (and revoke or rotate their own). Cannot delete projects or flags, change Organisation settings, or manage members.
+- **Editor:** Can manage flag content end-to-end (create, update, toggle, and delete flags and group flags), create and update projects, create, edit and delete [audiences](/guides/audiences/), and create [API tokens](/api/management/) (and revoke or rotate their own). Cannot delete projects, change Organisation settings, or manage members.
+- **Contributor:** Can create, update, and toggle flags and group flags, and create and edit [audiences](/guides/audiences/). Cannot delete flags, group flags, audiences, or projects, create projects, create API tokens, change Organisation settings, or manage members.
 - **Viewer:** Read-only access to Organisation projects and flags, including the list of audiences. Cannot create, update, or toggle flags, nor change settings.
 
 > **Last Owner Guard:** An Organisation cannot demote or remove its last active Owner. You must promote another active member to Owner first.
@@ -93,7 +95,7 @@ RocketFlag offers several tiers to suit your needs:
 Organisation **Owners and Admins** can view and manage subscription plans, activate trials, and update payment information from the **Billing** tab.
 
 - **Purchasing a plan:** You can subscribe to the **Teams** or **Enterprise** plan directly from the billing page using the **Get Teams** or **Get Enterprise** buttons. If you prefer to speak with our team first, click **Talk to someone** to email sales directly.
-- **Role permissions:** Billing management is available to Owners and Admins. Members with Editor or Viewer roles who cannot manage billing see an explanation of who in the organisation can manage billing.
+- **Role permissions:** Billing management is available to Owners and Admins. Members with Editor, Contributor, or Viewer roles who cannot manage billing see an explanation of who in the organisation can manage billing.
 
 #### Self-Serve Billing Portal
 
