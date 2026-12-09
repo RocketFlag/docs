@@ -243,10 +243,10 @@ curl https://api.rocketflag.app/api/v1/flags \
   -H "Authorization: Bearer $ROCKETFLAG_TOKEN"
 ```
 
-Add `?name=` to filter to flags whose name matches exactly. This is how a script finds a flag's id from its name:
+Add `?name=` to filter to flags whose name matches exactly, or `?creator=` to filter by creator (`me` for the token owner or signed-in CLI user, a creator's display name substring, or a creator user ID):
 
 ```bash
-curl "https://api.rocketflag.app/api/v1/flags?name=new-checkout" \
+curl "https://api.rocketflag.app/api/v1/flags?name=new-checkout&creator=me" \
   -H "Authorization: Bearer $ROCKETFLAG_TOKEN"
 ```
 
@@ -256,11 +256,17 @@ curl "https://api.rocketflag.app/api/v1/flags?name=new-checkout" \
     {
       "id": "Zt4nQ8wK2mVx7LpB3hYc",
       "name": "new-checkout",
+      "description": "Gate the new checkout flow",
+      "tags": ["payments"],
       "kind": "flag",
       "enabled": true,
       "trafficPercentage": 50,
       "cohorts": ["beta-testers"],
       "audienceId": null,
+      "createdBy": "u1a2b3c4",
+      "createdByName": "Sarah Chen",
+      "createdViaApi": true,
+      "createdAt": 1790726000000,
       "updatedAt": 1790726400000
     }
   ]
@@ -271,7 +277,7 @@ The list is always an object with a `flags` array, and the array is `[]` when no
 
 ### The flag representation
 
-Every endpoint that returns a flag uses the same shape. `id`, `name`, `kind` and `updatedAt` are always present. `kind` is `flag` for a single-environment project and `groupflag` for a multi-environment one. Then the state comes in one of two forms.
+Every endpoint that returns a flag uses the same shape. `id`, `name`, `tags` (always an array, `[]` when empty), `kind`, `createdAt` and `updatedAt` are always present. `kind` is `flag` for a single-environment project and `groupflag` for a multi-environment one. Optional management metadata includes `description`, `createdBy` (creator user ID), `createdByName` (creator display name), and `createdViaApi` (`true` when created using an `rf_...` project API token). Unauthenticated public evaluation endpoints (`/v1/flags/*`) and local-evaluation snapshots (`/api/v1/snapshot`) never include creator or prose metadata. Then the state comes in one of two forms.
 
 **Flat.** A single flag, or a group flag fetched with `?env=`, carries its state at the top level:
 
@@ -537,7 +543,7 @@ The hosted MCP server exposes six management-plane tools:
 | Tool | Token permission | Description |
 | :--- | :--- | :--- |
 | `whoami` | `read` | Inspects the active token, project ID and mode, allowed environments, and stale-environment warnings. Call this first. |
-| `list_flags` | `read` | Lists all flags in the project, optionally filtered by exact flag name (`name`). |
+| `list_flags` | `read` | Lists all flags in the project, optionally filtered by exact flag name (`name`) or creator (`creator`: `me`, creator display name, or user ID). |
 | `get_flag` | `read` | Fetches a flag by ID (`id`), optionally projected to a specific environment (`env`). |
 | `create_flag` | `write` | Creates a new flag. Accepts top-level properties on single-environment projects or an `environments` map on multi-environment projects. |
 | `update_flag` | `write` | Updates a flag's state (`enabled`, `trafficPercentage`, `cohorts`, `audienceId`). Requires `env` on multi-environment projects. |
